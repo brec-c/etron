@@ -2,6 +2,8 @@ const form = document.getElementById('chat-form');
 const input = document.getElementById('message-input');
 const messagesEl = document.getElementById('messages');
 
+let chatSessionMessageCount = 0;
+
 const botReplies = [
   "That's interesting, tell me more!",
   "Got it.",
@@ -30,9 +32,23 @@ form.addEventListener('submit', (e) => {
 
   addMessage(text, 'self');
   input.value = '';
+  chatSessionMessageCount++;
+  const sendTimestamp = Date.now();
+
+  pendo.track("chat_message_sent", {
+    message_length: text.length,
+    timestamp: new Date().toISOString(),
+    chat_session_message_count: chatSessionMessageCount
+  });
 
   setTimeout(() => {
     const reply = botReplies[Math.floor(Math.random() * botReplies.length)];
     addMessage(reply, 'other');
+
+    pendo.track("chat_bot_reply_received", {
+      response_time_ms: Date.now() - sendTimestamp,
+      reply_length: reply.length,
+      chat_session_message_count: chatSessionMessageCount
+    });
   }, 600 + Math.random() * 800);
 });
