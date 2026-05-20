@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Etron</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Etron</h1>
+      <p class="subtitle">Your Electron Web App</p>
+    </header>
+
+    <main>
+      <div class="card">
+        <h2>Welcome</h2>
+        <p>This app is running on:</p>
+        <ul class="versions" id="versions"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Get Started</h2>
+        <p>Edit <code>index.html</code>, <code>styles.css</code>, and <code>renderer.js</code> to build your app.</p>
+        <p>The main process lives in <code>main.js</code>.</p>
+      </div>
+    </main>
+  </div>
+
+  <button class="chat-toggle" id="chat-toggle" title="Toggle Chat">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
