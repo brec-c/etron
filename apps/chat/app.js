@@ -31,8 +31,22 @@ form.addEventListener('submit', (e) => {
   addMessage(text, 'self');
   input.value = '';
 
+  pendo.track('chat_message_sent', {
+    message_length: text.length,
+    word_count: text.split(/\s+/).length,
+    conversation_message_count: messagesEl.querySelectorAll('.message').length
+  });
+
+  const sendTimestamp = Date.now();
   setTimeout(() => {
     const reply = botReplies[Math.floor(Math.random() * botReplies.length)];
     addMessage(reply, 'other');
+
+    pendo.track('bot_reply_received', {
+      response_time_ms: Date.now() - sendTimestamp,
+      reply_length: reply.length,
+      user_message_length: text.length,
+      conversation_message_count: messagesEl.querySelectorAll('.message').length
+    });
   }, 600 + Math.random() * 800);
 });
